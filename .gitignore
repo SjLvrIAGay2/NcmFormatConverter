@@ -39,3 +39,6 @@
 
 # debug information files
 *.dwo
+/.vs/NcmFormatConverter/v17
+/.vs/NcmFormatConverter/FileContentIndex
+/NcmForma.c98ccf84/x64/Release
