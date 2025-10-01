@@ -42,3 +42,6 @@
 /.vs/NcmFormatConverter/v17
 /.vs/NcmFormatConverter/FileContentIndex
 /NcmForma.c98ccf84/x64/Release
+/x64/Release
+/NcmFormatConverter.vcxproj
+/NcmFormatConverter.vcxproj.filters
