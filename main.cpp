@@ -1,7 +1,6 @@
 #include "main.h"
 #include "ECBdecrypter.h"
 #include "mp3FileWriter.h"
-#include <Windows.h>
 #include <cxxopts.hpp>
 
 
@@ -12,6 +11,7 @@ int main(int argc, char* argv[]) {
     options.add_options()
         ("f,file", "输入NCM文件路径", cxxopts::value<std::string>())
         ("o,out", "输出路径（文件或目录）", cxxopts::value<std::string>()->default_value(""))
+        ("overwrite", "是否覆盖已经存在的输出文件", cxxopts::value <bool>()->default_value("false")->implicit_value("true"))
         ("h,help", "显示帮助")
         ;
 
@@ -22,6 +22,7 @@ int main(int argc, char* argv[]) {
 
         std::string input_file;
         std::string output_path;
+        bool overwrite = result["overwrite"].as<bool>();
 
         if (result.count("help")) {
             std::cout << options.help() << std::endl;
@@ -67,6 +68,12 @@ int main(int argc, char* argv[]) {
             final_output_path.replace_extension(".mp3");
         }
 
+        //是否重写判断
+        if (fs::exists(final_output_path) && !overwrite) {
+            std::cout << "输出文件已存在: " << final_output_path << "\n请尝试添加 --overwrite 参数来覆盖现有文件" << std::endl;
+            return 0;
+        }
+
         fs::path ncmpath = input_path;
         if (!fs::exists(ncmpath)) return 1;
         //文件读取流
@@ -100,7 +107,7 @@ int main(int argc, char* argv[]) {
         write_to_mp3(ncmFile, mp3File, keyBox);
         mp3File.close();
         ncmFile.close();
-        std::cout << "Success: " << mp3_file_path.string() << std::endl;
+        std::cout << "Success: " << mp3_file_path << std::endl;
     }
     catch (const cxxopts::exceptions::exception& e) {
         std::cerr << "Error: " << e.what() << std::endl;
