@@ -23,5 +23,11 @@
 | `--file` | `-f` | 是 | 输入的 NCM 文件路径 | 无 | `--file "D:\music.ncm"` |
 | `--out` | `-o` | 否 | 输出文件路径和文件名 | 原文件同目录 | `--out "E:\output.mp3"` |
 | `--format` | `-t` | 否 | 输出格式(mp3/flac)(目前暂未实现） | mp3 | `--format flac` |
-| `--overwrite` | 无 | 否 | 覆盖已存在的输出文件(目前暂未实现) | false | `--overwrite` |
+| `--overwrite` | 无 | 否 | 覆盖已存在的输出文件 | false | `--overwrite`|
 | `--help` | `-h` | 否 | 显示帮助信息 | 无 | `--help` |
+
+## TODO
+
+- [x] overwrite判断
+- [ ] 输出格式选择
+- [ ] 批量转换
